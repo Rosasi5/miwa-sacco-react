@@ -65,7 +65,9 @@ export function Navigation() {
                 key={link.href}
                 href={link.href}
                 onClick={(e) => handleNavClick(e, link.href)}
-                className=" font-medium text-muted-foreground hover:text-[#1fb830] transition-colors"
+                className={`font-medium transition-colors hover:text-[#1fb830] ${
+                  isScrolled ? "text-muted-foreground" : "text-white"
+                  }`}
               >
                 {link.label}
               </a>

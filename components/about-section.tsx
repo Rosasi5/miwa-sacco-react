@@ -9,11 +9,23 @@ export function AboutSection() {
   ]
 
   return (
-    <section id="about" className="py-20 bg-[#eaffec]">
-      <div className="container mx-auto px-4">
-        <div className="max-w-6xl mx-auto">
-          <h2 className="text-4xl md:text-5xl font-bold text-center text-[#359927] mb-4">About Us</h2>
-          <p className="text-lg text-muted-foreground text-center mb-12 max-w-3xl mx-auto leading-relaxed">
+    <section
+      id="about"
+      className="relative min-h-screen bg-[#d8ede0] flex flex-col items-center justify-start pt-20 overflow-hidden"
+      style={{
+        backgroundImage: "url('/images/tractor1.jpg')",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
+    >
+      {/* 🔹 Blur overlay (behind text) */}
+      <div className="absolute inset-0 bg-black/30 backdrop-blur-sm z-0"></div>
+
+      {/* 🔹 Main content (above overlay) */}
+      <div className="relative z-10 container mx-auto px-4 flex flex-col items-center">
+        <div className="max-w-6xl mx-auto text-center pt-10">
+          <h2 className="text-4xl md:text-5xl font-bold text-[#35cb1f] mb-4">About Us</h2>
+          <p className="text-lg text-white mb-12 max-w-3xl mx-auto leading-relaxed pt-10">
             MIWA Farmers Savings and Credit Co-operative Society Ltd.
             (MIWA SACCO) is a registered financial co-operative
             dedicated to improving the welfare and economic wellbeing of sugarcane farmers in Chemelil/Chemase Ward,
@@ -24,22 +36,6 @@ export function AboutSection() {
             their livelihoods through collective action and financial
             inclusion.
           </p>
-
-    
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
-            {stats.map((stat, index) => (
-              <div key={index} className="text-center">
-                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-4">
-                  <stat.icon className="h-8 w-8 text-primary" />
-                </div>
-                <div className="text-3xl font-bold text-foreground mb-1">{stat.value}</div>
-                <div className="text-sm text-muted-foreground">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-
-          
         </div>
       </div>
     </section>
